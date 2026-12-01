@@ -85,3 +85,4 @@ export const industriesRow2: IndustryItem[] = [
     icon: Bot,
   },
 ];
+

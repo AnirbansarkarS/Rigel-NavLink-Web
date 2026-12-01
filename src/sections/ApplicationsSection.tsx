@@ -77,3 +77,4 @@ export function ApplicationsSection() {
     </section>
   );
 }
+

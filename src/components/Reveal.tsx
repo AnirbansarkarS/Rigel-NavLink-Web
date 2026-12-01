@@ -32,3 +32,4 @@ export function Reveal({ children, className = '', delay = 0, y = 24 }: RevealPr
     </motion.div>
   );
 }
+

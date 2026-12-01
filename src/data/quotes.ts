@@ -40,3 +40,4 @@ export const newsQuotes: NewsQuote[] = [
     outlet: 'Global Grid Journal',
   },
 ];
+

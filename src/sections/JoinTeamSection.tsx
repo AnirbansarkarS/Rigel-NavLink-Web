@@ -50,3 +50,4 @@ export function JoinTeamSection() {
     </section>
   );
 }
+
