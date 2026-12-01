@@ -6,10 +6,14 @@ import { navGroups } from '../data/navigation';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 
 export function Navbar() {
+  const location = useLocation();
+  return <NavbarContent key={`${location.pathname}${location.hash}`} />;
+}
+
+function NavbarContent() {
   const [scrolled, setScrolled] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const location = useLocation();
   const prefersReducedMotion = useReducedMotion();
 
   useEffect(() => {
@@ -20,11 +24,6 @@ export function Navbar() {
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
-
-  useEffect(() => {
-    setMobileOpen(false);
-    setOpenDropdown(null);
-  }, [location.pathname, location.hash]);
 
   useEffect(() => {
     if (mobileOpen) {

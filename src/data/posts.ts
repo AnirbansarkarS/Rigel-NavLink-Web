@@ -44,7 +44,7 @@ export const posts: Post[] = [
     date: 'Sep 14, 2026',
     readTime: '3 min read',
     category: 'Press Release',
-    title: 'Rigel NavLink raises \$140M Series C to scale autonomous PNT infrastructure',
+    title: 'Rigel NavLink raises $140M Series C to scale autonomous PNT infrastructure',
     excerpt:
       'New capital accelerates constellation manufacturing, Pulsar Verified receiver certifications, and defense-grade cryptographic authentication.',
     slug: 'series-c-announcement',

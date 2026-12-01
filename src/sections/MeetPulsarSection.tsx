@@ -13,16 +13,10 @@ function AnimatedCounter({ target, label, unit }: AnimatedCounterProps) {
   const ref = useRef<HTMLDivElement | null>(null);
   const isInView = useInView(ref, { once: true, amount: 0.4 });
   const prefersReducedMotion = useReducedMotion();
-  const [displayValue, setDisplayValue] = useState(
-    prefersReducedMotion ? target : 0
-  );
+  const [displayValue, setDisplayValue] = useState(0);
 
   useEffect(() => {
-    if (!isInView) return;
-    if (prefersReducedMotion) {
-      setDisplayValue(target);
-      return;
-    }
+    if (!isInView || prefersReducedMotion) return;
 
     const controls = animate(0, target, {
       duration: 1.8,
@@ -35,10 +29,12 @@ function AnimatedCounter({ target, label, unit }: AnimatedCounterProps) {
     return () => controls.stop();
   }, [isInView, target, prefersReducedMotion]);
 
+  const shownValue = prefersReducedMotion ? target : displayValue;
+
   return (
     <div ref={ref} className="border-t border-white/15 pt-5">
       <div className="font-display flex items-baseline gap-2 text-4xl font-semibold tracking-tight text-[#eef2f8] sm:text-5xl">
-        <span>{displayValue.toLocaleString('en-US')}</span>
+        <span>{shownValue.toLocaleString('en-US')}</span>
         {unit && (
           <span className="text-lg font-medium text-[#00e5ff]">{unit}</span>
         )}
