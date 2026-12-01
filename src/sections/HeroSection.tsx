@@ -1,0 +1,103 @@
+import { useRef } from 'react';
+import { Link } from 'react-router-dom';
+import { motion, useScroll, useTransform } from 'framer-motion';
+import { ArrowRight } from 'lucide-react';
+import { Starfield } from '../components/Starfield';
+import { useReducedMotion } from '../hooks/useReducedMotion';
+
+export function HeroSection() {
+  const containerRef = useRef<HTMLElement | null>(null);
+  const prefersReducedMotion = useReducedMotion();
+
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ['start start', 'end start'],
+  });
+
+  const imageScale = useTransform(scrollYProgress, [0, 1], [1, 1.12]);
+  const imageOpacity = useTransform(scrollYProgress, [0, 1], [0.72, 0.2]);
+  const contentY = useTransform(scrollYProgress, [0, 1], [0, 60]);
+
+  return (
+    <section
+      ref={containerRef}
+      aria-label="Hero"
+      className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#06080d] pt-20"
+    >
+      {/* Subtle Starfield Background */}
+      <Starfield />
+
+      {/* Background Satellite / Earth Image with Scroll Scale & Fade */}
+      <motion.div
+        style={
+          prefersReducedMotion
+            ? { opacity: 0.72 }
+            : { scale: imageScale, opacity: imageOpacity }
+        }
+        className="pointer-events-none absolute inset-0 z-0 will-change-transform"
+      >
+        <img
+          src="/images/hero-satellite.jpg"
+          alt="Low Earth orbit navigation satellite above Earth's illuminated horizon"
+          fetchPriority="high"
+          className="h-full w-full object-cover object-center"
+        />
+        {/* Radial & Vertical Vignette Overlays for Legibility */}
+        <div className="absolute inset-0 bg-gradient-to-b from-[#06080d]/70 via-[#06080d]/35 to-[#06080d]" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(0,229,255,0.08)_0%,transparent_60%)]" />
+      </motion.div>
+
+      {/* Centered Hero Content */}
+      <motion.div
+        style={prefersReducedMotion ? undefined : { y: contentY }}
+        className="relative z-10 mx-auto max-w-5xl px-6 text-center lg:px-8"
+      >
+        <motion.div
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <span className="inline-flex items-center gap-2 rounded-full border border-[#00e5ff]/30 bg-[#00e5ff]/10 px-3.5 py-1 text-xs font-medium tracking-widest text-[#00e5ff] uppercase">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#00e5ff] shadow-[0_0_8px_#00e5ff]" />
+            LEO PNT Infrastructure
+          </span>
+        </motion.div>
+
+        <motion.h1
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 28 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.75, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+          className="font-display mt-7 text-4xl font-semibold tracking-tight text-[#eef2f8] sm:text-6xl lg:text-7xl lg:leading-[1.05]"
+        >
+          The new standard in satellite navigation
+        </motion.h1>
+
+        <motion.p
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.75, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+          className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-[#9aa4b2] sm:text-lg lg:text-xl"
+        >
+          Upgrade virtually any existing GPS device with the next era of space
+          infrastructure, unlocking centimeter-level certainty and spoofing
+          resilience from low Earth orbit.
+        </motion.p>
+
+        <motion.div
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.75, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
+          className="mt-10 flex flex-wrap items-center justify-center gap-4"
+        >
+          <Link
+            to="/contact"
+            className="group inline-flex items-center gap-2.5 rounded-full bg-[#00e5ff] px-7 py-3.5 text-sm font-semibold text-[#06080d] transition-all duration-200 hover:bg-[#eef2f8] hover:shadow-[0_0_32px_rgba(0,229,255,0.45)]"
+          >
+            <span>Talk to us</span>
+            <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
+          </Link>
+        </motion.div>
+      </motion.div>
+    </section>
+  );
+}
