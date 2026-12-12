@@ -1,9 +1,11 @@
 import { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Play } from 'lucide-react';
 import { Starfield } from '../components/Starfield';
 import { useReducedMotion } from '../hooks/useReducedMotion';
+
+const DEMO_URL = 'https://youtu.be/Hdc0zsaK4Bw';
 
 export function HeroSection() {
   const containerRef = useRef<HTMLElement | null>(null);
@@ -38,7 +40,7 @@ export function HeroSection() {
       >
         <img
           src="/images/hero-satellite.jpg"
-          alt="Low Earth orbit navigation satellite above Earth's illuminated horizon"
+          alt="Low Earth orbit satellite above Earth's illuminated horizon"
           fetchPriority="high"
           className="h-full w-full object-cover object-center"
         />
@@ -59,7 +61,7 @@ export function HeroSection() {
         >
           <span className="inline-flex items-center gap-2 rounded-full border border-[#00e5ff]/30 bg-[#00e5ff]/10 px-3.5 py-1 text-xs font-medium tracking-widest text-[#00e5ff] uppercase">
             <span className="h-1.5 w-1.5 rounded-full bg-[#00e5ff] shadow-[0_0_8px_#00e5ff]" />
-            LEO PNT Infrastructure
+            LEO Constellation · 550–600 km
           </span>
         </motion.div>
 
@@ -69,24 +71,42 @@ export function HeroSection() {
           transition={{ duration: 0.75, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
           className="font-display mt-7 text-4xl font-semibold tracking-tight text-[#eef2f8] sm:text-6xl lg:text-7xl lg:leading-[1.05]"
         >
-          The new standard in satellite navigation
+          Rigel NavLink
         </motion.h1>
 
         <motion.p
           initial={prefersReducedMotion ? false : { opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.75, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.75, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
+          className="font-display mx-auto mt-5 max-w-3xl text-xl font-medium tracking-tight text-[#00e5ff] sm:text-2xl lg:text-3xl"
+        >
+          Faster Connectivity, Precise Navigation and Resilience
+        </motion.p>
+
+        <motion.p
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.75, delay: 0.26, ease: [0.22, 1, 0.36, 1] }}
           className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-[#9aa4b2] sm:text-lg lg:text-xl"
         >
-          Upgrade virtually any existing GPS device with the next era of space
-          infrastructure, unlocking centimeter-level certainty and spoofing
-          resilience from low Earth orbit.
+          Imagine a sky that connects everyone. And never lets them lose their
+          way.
+        </motion.p>
+
+        <motion.p
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.75, delay: 0.34, ease: [0.22, 1, 0.36, 1] }}
+          className="mx-auto mt-3 max-w-2xl text-base leading-relaxed text-[#eef2f8]/75 sm:text-lg"
+        >
+          One LEO constellation for backhaul, broadband and precise, resilient
+          navigation.
         </motion.p>
 
         <motion.div
           initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.75, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.75, delay: 0.44, ease: [0.22, 1, 0.36, 1] }}
           className="mt-10 flex flex-wrap items-center justify-center gap-4"
         >
           <Link
@@ -96,9 +116,27 @@ export function HeroSection() {
             <span>Talk to us</span>
             <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
           </Link>
+
+          <a
+            href={DEMO_URL}
+            target="_blank"
+            rel="noreferrer"
+            className="group inline-flex items-center gap-2.5 rounded-full border border-white/20 px-7 py-3.5 text-sm font-medium text-[#eef2f8] transition-all duration-200 hover:border-[#00e5ff] hover:bg-[#00e5ff]/10 hover:text-[#00e5ff]"
+          >
+            <Play className="h-4 w-4 transition-transform duration-200 group-hover:scale-110" />
+            <span>Watch the demo</span>
+          </a>
         </motion.div>
+
+        <motion.p
+          initial={prefersReducedMotion ? false : { opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.9, delay: 0.7, ease: [0.22, 1, 0.36, 1] }}
+          className="mt-8 text-xs font-medium tracking-[0.2em] text-[#647084] uppercase"
+        >
+          Incubated at SINE, IIT Bombay
+        </motion.p>
       </motion.div>
     </section>
   );
 }
-

@@ -1,32 +1,33 @@
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { HeroSection } from '../sections/HeroSection';
-import { MeetPulsarSection } from '../sections/MeetPulsarSection';
-import { CapabilitiesSection } from '../sections/CapabilitiesSection';
-import { ApplicationsSection } from '../sections/ApplicationsSection';
-import { EcosystemSection } from '../sections/EcosystemSection';
-import { ShowcaseBannerSection } from '../sections/ShowcaseBannerSection';
-import { UpdatesSection } from '../sections/UpdatesSection';
-import { JoinTeamSection } from '../sections/JoinTeamSection';
-import { InTheNewsSection } from '../sections/InTheNewsSection';
+import { BuildingSection } from '../sections/BuildingSection';
+import { ProblemSection } from '../sections/ProblemSection';
+import { SolutionSection } from '../sections/SolutionSection';
+import { RoadmapSection } from '../sections/RoadmapSection';
+import { ProofSection } from '../sections/ProofSection';
+import { ComparisonSection } from '../sections/ComparisonSection';
+import { MarketSection } from '../sections/MarketSection';
+import { RevenueSection } from '../sections/RevenueSection';
+import { TeamSection } from '../sections/TeamSection';
 
 export function HomePage() {
   useDocumentTitle(
-    'Rigel NavLink — The New Standard in Satellite Navigation',
-    'Upgrade virtually any existing GPS device with the next era of space infrastructure, unlocking centimeter-level certainty.'
+    'Rigel NavLink — Faster Connectivity, Precise Navigation and Resilience',
+    'One LEO constellation for backhaul, broadband and precise, resilient navigation — optical networking unified with centimeter-accurate PNT. Incubated at SINE, IIT Bombay.'
   );
 
   return (
     <>
       <HeroSection />
-      <MeetPulsarSection />
-      <CapabilitiesSection />
-      <ApplicationsSection />
-      <EcosystemSection />
-      <ShowcaseBannerSection />
-      <UpdatesSection />
-      <JoinTeamSection />
-      <InTheNewsSection />
+      <BuildingSection />
+      <ProblemSection />
+      <SolutionSection />
+      <RoadmapSection />
+      <ProofSection />
+      <ComparisonSection />
+      <MarketSection />
+      <RevenueSection />
+      <TeamSection />
     </>
   );
 }
-
