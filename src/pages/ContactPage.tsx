@@ -1,7 +1,14 @@
 import { useState, type FormEvent } from 'react';
-import { CheckCircle2, MapPin, Mail, ArrowUpRight } from 'lucide-react';
+import {
+  CheckCircle2,
+  MapPin,
+  Mail,
+  ArrowUpRight,
+  UserCheck,
+} from 'lucide-react';
 import { Reveal } from '../components/Reveal';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
+import { supabase } from '../lib/supabase';
 
 const openRoles = [
   {
@@ -24,7 +31,7 @@ const openRoles = [
 export function ContactPage() {
   useDocumentTitle(
     'Contact & Careers — Rigel NavLink',
-    'Connect with the Rigel NavLink team or explore open engineering roles.'
+    'Connect with Rigel NavLink via rigelnavlink@gmail.com or Instagram, managed by Apurba.'
   );
 
   const [name, setName] = useState('');
@@ -33,8 +40,9 @@ export function ContactPage() {
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
   const [submitted, setSubmitted] = useState(false);
+  const [sending, setSending] = useState(false);
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!name.trim() || !email.trim() || !message.trim()) {
       setError('Please complete all required fields.');
@@ -46,6 +54,20 @@ export function ContactPage() {
     }
 
     setError('');
+    setSending(true);
+
+    try {
+      await supabase.from('contact_messages').insert({
+        name: name.trim(),
+        email: email.trim(),
+        organization: organization.trim(),
+        message: message.trim(),
+      });
+    } catch {
+      // Graceful fallback if contact_messages table is not provisioned yet
+    }
+
+    setSending(false);
     setSubmitted(true);
   };
 
@@ -57,25 +79,82 @@ export function ContactPage() {
           <div className="lg:col-span-5">
             <Reveal>
               <p className="text-xs font-semibold tracking-[0.2em] text-[#00e5ff] uppercase">
-                Contact
+                Contact Us
               </p>
               <h1 className="font-display mt-4 text-4xl font-semibold tracking-tight text-[#eef2f8] sm:text-5xl">
                 Talk to us
               </h1>
               <p className="mt-5 text-base leading-relaxed text-[#9aa4b2] sm:text-lg">
-                Whether you are integrating Pulsar into autonomous fleets,
-                hardening telecom timing, or exploring Pulsar Verified
-                certification, our engineering team is ready to help.
+                Whether you are integrating Rigel NavLink into autonomous fleets,
+                hardening telecom timing, or exploring NavLink Verified
+                certification, our team is ready to connect.
               </p>
 
-              <div className="mt-10 space-y-5 text-sm text-[#9aa4b2]">
-                <div className="flex items-center gap-3">
-                  <Mail className="h-4 w-4 text-[#00e5ff]" aria-hidden="true" />
-                  <span>hello@rigelnavlink.example</span>
+              {/* Direct Channels */}
+              <div className="mt-10 space-y-4">
+                <a
+                  href="mailto:rigelnavlink@gmail.com"
+                  className="group flex items-center justify-between rounded-2xl border border-white/10 bg-[#0c1018] p-4 transition-colors hover:border-[#00e5ff]/50"
+                >
+                  <div className="flex items-center gap-3.5">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#00e5ff]/10 text-[#00e5ff]">
+                      <Mail className="h-4 w-4" aria-hidden="true" />
+                    </div>
+                    <div>
+                      <p className="text-xs text-[#647084] uppercase">Email</p>
+                      <p className="text-sm font-medium text-[#eef2f8] group-hover:text-[#00e5ff]">
+                        rigelnavlink@gmail.com
+                      </p>
+                    </div>
+                  </div>
+                  <ArrowUpRight className="h-4 w-4 text-[#647084] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#00e5ff]" />
+                </a>
+
+                <a
+                  href="https://www.instagram.com/rigelnavlink"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="group flex items-center justify-between rounded-2xl border border-white/10 bg-[#0c1018] p-4 transition-colors hover:border-[#00e5ff]/50"
+                >
+                  <div className="flex items-center gap-3.5">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#00e5ff]/10 text-[#00e5ff]">
+                      <svg
+                        viewBox="0 0 24 24"
+                        width="16"
+                        height="16"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        aria-hidden="true"
+                      >
+                        <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                        <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+                      </svg>
+                    </div>
+                    <div>
+                      <p className="text-xs text-[#647084] uppercase">Instagram</p>
+                      <p className="text-sm font-medium text-[#eef2f8] group-hover:text-[#00e5ff]">
+                        @rigelnavlink
+                      </p>
+                    </div>
+                  </div>
+                  <ArrowUpRight className="h-4 w-4 text-[#647084] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#00e5ff]" />
+                </a>
+
+                <div className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.02] px-4 py-3 text-xs text-[#9aa4b2]">
+                  <UserCheck className="h-4 w-4 shrink-0 text-[#00e5ff]" aria-hidden="true" />
+                  <span>
+                    Mails and social channels are managed by{' '}
+                    <strong className="text-[#eef2f8]">Apurba</strong>.
+                  </span>
                 </div>
-                <div className="flex items-center gap-3">
+
+                <div className="flex items-center gap-3 pt-2 text-sm text-[#9aa4b2]">
                   <MapPin className="h-4 w-4 text-[#00e5ff]" aria-hidden="true" />
-                  <span>San Mateo, California • Orbital Operations Center</span>
+                  <span>Orbital Operations &amp; PNT Engineering Center</span>
                 </div>
               </div>
             </Reveal>
@@ -92,8 +171,8 @@ export function ContactPage() {
                       Message received
                     </h2>
                     <p className="mx-auto mt-2 max-w-md text-sm text-[#9aa4b2]">
-                      Thank you for reaching out. A Rigel PNT specialist will
-                      respond within one business day.
+                      Thank you for reaching out. Apurba and the Rigel NavLink
+                      team will respond within one business day.
                     </p>
                     <button
                       type="button"
@@ -192,9 +271,10 @@ export function ContactPage() {
 
                     <button
                       type="submit"
-                      className="w-full rounded-full bg-[#00e5ff] px-6 py-3.5 text-sm font-semibold text-[#06080d] transition-all hover:bg-[#eef2f8] sm:w-auto"
+                      disabled={sending}
+                      className="w-full rounded-full bg-[#00e5ff] px-6 py-3.5 text-sm font-semibold text-[#06080d] transition-all hover:bg-[#eef2f8] disabled:opacity-60 sm:w-auto"
                     >
-                      Send transmission
+                      {sending ? 'Sending...' : 'Send transmission'}
                     </button>
                   </form>
                 )}
@@ -243,4 +323,3 @@ export function ContactPage() {
     </div>
   );
 }
-

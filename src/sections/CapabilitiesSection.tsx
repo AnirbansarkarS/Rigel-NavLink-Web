@@ -47,7 +47,7 @@ export function CapabilitiesSection() {
           <Reveal delay={0.1} className="lg:col-span-6">
             <p className="max-w-xl text-base leading-relaxed text-[#9aa4b2] sm:text-lg">
               Legacy navigation was never designed for autonomous machines or
-              contested RF environments. Pulsar pairs high-power LEO broadcasts
+              contested RF environments. Rigel NavLink pairs high-power LEO broadcasts
               with rapid Doppler geometry to deliver rock-solid PNT anywhere.
             </p>
           </Reveal>

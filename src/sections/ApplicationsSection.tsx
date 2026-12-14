@@ -47,7 +47,7 @@ export function ApplicationsSection() {
             Powering every industry that depends on where and when.
           </h2>
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#9aa4b2] sm:text-lg">
-            From autonomous robotics to global financial synchronization, Pulsar
+            From autonomous robotics to global financial synchronization, Rigel NavLink
             delivers uninterrupted positioning and timing across twelve critical
             sectors.
           </p>

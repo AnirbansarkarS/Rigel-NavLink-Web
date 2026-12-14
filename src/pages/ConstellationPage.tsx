@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, Cpu, Orbit, Radio, Satellite } from 'lucide-react';
 import { Reveal } from '../components/Reveal';
+import { Satellite3DShowcase } from '../components/Satellite3DShowcase';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 
 const specs = [
@@ -19,7 +20,7 @@ const deviceFamilies = [
   {
     name: 'Precision Ag & Survey',
     detail: 'Centimeter-level RTK-class convergence without terrestrial base stations.',
-    status: 'Pulsar Verified',
+    status: 'NavLink Verified',
   },
   {
     name: 'Telecom & Timing Grandmasters',
@@ -28,10 +29,10 @@ const deviceFamilies = [
   },
 ];
 
-export function PulsarPage() {
+export function ConstellationPage() {
   useDocumentTitle(
-    'Pulsar Constellation — Rigel NavLink',
-    'Explore the 258-satellite Pulsar LEO constellation delivering 100x stronger navigation signals.'
+    'LEO Constellation — Rigel NavLink',
+    'Explore the 258-satellite Rigel NavLink LEO constellation delivering 100x stronger navigation signals.'
   );
 
   return (
@@ -40,15 +41,15 @@ export function PulsarPage() {
         {/* Hero */}
         <Reveal>
           <p className="text-xs font-semibold tracking-[0.2em] text-[#00e5ff] uppercase">
-            Pulsar Constellation
+            Rigel NavLink Constellation
           </p>
           <h1 className="font-display mt-4 max-w-4xl text-4xl font-semibold tracking-tight text-[#eef2f8] sm:text-6xl lg:leading-[1.06]">
             Twenty times closer. One hundred times stronger.
           </h1>
           <p className="mt-6 max-w-2xl text-base leading-relaxed text-[#9aa4b2] sm:text-xl">
-            Pulsar operates in low Earth orbit to overcome the physics limits of
-            legacy medium-Earth-orbit GNSS—delivering fast convergence, urban
-            canyon penetration, and cryptographic trust.
+            Rigel NavLink operates in low Earth orbit to overcome the physics
+            limits of legacy medium-Earth-orbit GNSS—delivering fast convergence,
+            urban canyon penetration, and cryptographic trust.
           </p>
         </Reveal>
 
@@ -83,8 +84,8 @@ export function PulsarPage() {
               High-throughput LEO payload
             </h2>
             <p className="mt-4 leading-relaxed text-[#9aa4b2]">
-              Each Pulsar spacecraft carries a software-defined phased array,
-              optical inter-satellite crosslinks, and dual atomic clock
+              Each Rigel NavLink spacecraft carries a software-defined phased
+              array, optical inter-satellite crosslinks, and dual atomic clock
               standards—continuously broadcasting authenticated ranging waveforms
               across every continent.
             </p>
@@ -103,12 +104,17 @@ export function PulsarPage() {
           <Reveal delay={0.1} className="flex justify-center lg:col-span-6">
             <img
               src="/images/pulsar-satellite.jpg"
-              alt="Pulsar spacecraft hardware render"
+              alt="Rigel NavLink spacecraft hardware render"
               loading="lazy"
               className="h-72 w-72 rounded-full border border-white/15 object-cover shadow-[0_0_60px_rgba(0,229,255,0.12)] sm:h-88 sm:w-88"
             />
           </Reveal>
         </div>
+
+        {/* Interactive 3D Swap & Satellite Link Lab */}
+        <section className="mt-20">
+          <Satellite3DShowcase />
+        </section>
 
         {/* Devices Section */}
         <section id="devices" className="mt-24 scroll-mt-28">
@@ -143,10 +149,10 @@ export function PulsarPage() {
                   </p>
                 </div>
                 <Link
-                  to="/contact"
+                  to="/download"
                   className="group mt-6 inline-flex items-center gap-2 text-sm font-medium text-[#eef2f8] hover:text-[#00e5ff]"
                 >
-                  <span>Request SDK</span>
+                  <span>Get Firmware &amp; SDK</span>
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </Link>
               </Reveal>
@@ -157,4 +163,3 @@ export function PulsarPage() {
     </div>
   );
 }
-

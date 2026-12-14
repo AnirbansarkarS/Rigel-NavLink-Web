@@ -57,7 +57,7 @@ export function MeetPulsarSection() {
         <div className="lg:col-span-6">
           <Reveal>
             <p className="text-xs font-semibold tracking-[0.2em] text-[#00e5ff] uppercase">
-              Meet Pulsar
+              Meet Rigel NavLink
             </p>
             <h2
               id="meet-pulsar-heading"
@@ -68,7 +68,7 @@ export function MeetPulsarSection() {
               Engineered for certainty.
             </h2>
             <p className="mt-6 max-w-xl text-base leading-relaxed text-[#9aa4b2] sm:text-lg">
-              Pulsar is our dedicated low Earth orbit constellation delivering
+              NavLink is our dedicated low Earth orbit constellation delivering
               high-power, cryptographically authenticated PNT signals—orbiting
               twenty times closer to Earth than legacy GNSS.
             </p>
@@ -110,7 +110,7 @@ export function MeetPulsarSection() {
             >
               <img
                 src="/images/pulsar-satellite.jpg"
-                alt="Pulsar LEO navigation satellite spacecraft hardware"
+                alt="Rigel NavLink LEO navigation satellite spacecraft hardware"
                 loading="lazy"
                 className="h-full w-full object-cover object-center"
               />

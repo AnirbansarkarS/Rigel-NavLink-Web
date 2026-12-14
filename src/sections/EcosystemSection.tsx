@@ -145,7 +145,7 @@ export function EcosystemSection() {
         <div className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-2">
           <Reveal delay={0.05}>
             <Link
-              to="/pulsar#devices"
+              to="/constellation#devices"
               className="group relative flex h-full flex-col justify-between overflow-hidden rounded-3xl border border-white/10 bg-[#0c1018] p-8 transition-all duration-300 hover:-translate-y-1.5 hover:border-[#00e5ff]/50 hover:shadow-[0_20px_50px_rgba(0,229,255,0.08)] sm:p-10"
             >
               <div className="flex items-start justify-between">
@@ -163,7 +163,7 @@ export function EcosystemSection() {
                 </h3>
                 <p className="mt-3 max-w-md text-sm leading-relaxed text-[#9aa4b2] sm:text-base">
                   Explore compatible GNSS chipsets, antennas, and multi-band
-                  modules ready for over-the-air Pulsar activation.
+                  modules ready for over-the-air NavLink activation.
                 </p>
               </div>
             </Link>
@@ -185,7 +185,7 @@ export function EcosystemSection() {
 
               <div className="mt-14">
                 <h3 className="font-display text-2xl font-semibold text-[#eef2f8] sm:text-3xl">
-                  Pulsar Verified
+                  NavLink Verified
                 </h3>
                 <p className="mt-3 max-w-md text-sm leading-relaxed text-[#9aa4b2] sm:text-base">
                   End-to-end cryptographic certification ensuring mission-critical
