@@ -14,17 +14,17 @@ export const posts: Post[] = [
     date: 'Nov 18, 2026',
     readTime: '4 min read',
     category: 'Milestone',
-    title: 'Rigel completes orbital commissioning of Pulsar Block-II constellation',
+    title: 'Rigel completes orbital commissioning of NavLink Block-II constellation',
     excerpt:
       'All 24 Block-II satellites have achieved nominal orbital slots and are broadcasting high-power L-band and C-band navigation signals globally.',
-    slug: 'pulsar-block-ii-commissioning',
+    slug: 'navlink-block-ii-commissioning',
   },
   {
     id: '2',
     date: 'Oct 29, 2026',
     readTime: '3 min read',
     category: 'Partnership',
-    title: 'Global telecom consortium adopts Pulsar timing for 6G backhaul sync',
+    title: 'Global telecom consortium adopts NavLink timing for 6G backhaul sync',
     excerpt:
       'Sub-nanosecond holdover and spoofing-resilient LEO timing unlock deterministic synchronization across urban and remote cell towers.',
     slug: 'telecom-6g-backhaul-sync',
@@ -46,7 +46,7 @@ export const posts: Post[] = [
     category: 'Press Release',
     title: 'Rigel NavLink raises $140M Series C to scale autonomous PNT infrastructure',
     excerpt:
-      'New capital accelerates constellation manufacturing, Pulsar Verified receiver certifications, and defense-grade cryptographic authentication.',
+      'New capital accelerates constellation manufacturing, NavLink Verified receiver certifications, and defense-grade cryptographic authentication.',
     slug: 'series-c-announcement',
   },
   {
@@ -54,9 +54,9 @@ export const posts: Post[] = [
     date: 'Aug 22, 2026',
     readTime: '4 min read',
     category: 'Engineering',
-    title: 'Introducing Pulsar Verified: End-to-end cryptographic PNT assurance',
+    title: 'Introducing NavLink Verified: End-to-end cryptographic PNT assurance',
     excerpt:
       'Hardware-rooted signal authentication ensures critical infrastructure and autonomous fleets never trust a spoofed coordinate.',
-    slug: 'introducing-pulsar-verified',
+    slug: 'introducing-navlink-verified',
   },
 ];

@@ -6,17 +6,18 @@ export interface NavDropdownItem {
 
 export interface NavGroup {
   label: string;
-  items: NavDropdownItem[];
+  to?: string;
+  items?: NavDropdownItem[];
 }
 
 export const navGroups: NavGroup[] = [
   {
-    label: 'Pulsar',
+    label: 'Technology',
     items: [
       {
         label: 'Constellation Overview',
         description: '258-satellite LEO architecture delivering 100x stronger signals.',
-        to: '/pulsar',
+        to: '/constellation',
       },
       {
         label: 'Core Technology',
@@ -36,10 +37,10 @@ export const navGroups: NavGroup[] = [
       {
         label: 'Compatible Devices',
         description: 'Upgrade existing GNSS receivers via a simple firmware update.',
-        to: '/pulsar#devices',
+        to: '/constellation#devices',
       },
       {
-        label: 'Pulsar Verified',
+        label: 'NavLink Verified',
         description: 'Certification program for assured positioning & timing hardware.',
         to: '/technology#verified',
       },
@@ -48,27 +49,23 @@ export const navGroups: NavGroup[] = [
         description: 'Powering defense, aviation, telecom, robotics, and fleets.',
         to: '/#applications',
       },
-    ],
-  },
-  {
-    label: 'Company',
-    items: [
       {
         label: 'News & Updates',
         description: 'Latest launches, partnerships, and engineering dispatches.',
         to: '/news',
       },
-      {
-        label: 'Careers',
-        description: 'Join our mission to build the next era of space infrastructure.',
-        to: '/contact#careers',
-      },
-      {
-        label: 'Talk to Us',
-        description: 'Connect with our PNT engineering and partnerships team.',
-        to: '/contact',
-      },
     ],
   },
+  {
+    label: 'Download',
+    to: '/download',
+  },
+  {
+    label: 'About Us',
+    to: '/about',
+  },
+  {
+    label: 'Contact',
+    to: '/contact',
+  },
 ];
-

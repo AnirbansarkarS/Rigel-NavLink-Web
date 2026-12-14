@@ -10,7 +10,7 @@ export const newsQuotes: NewsQuote[] = [
   {
     id: 'q1',
     quote:
-      'Rigel’s Pulsar constellation represents the most consequential leap in satellite navigation since GPS first went operational.',
+      'Rigel’s LEO constellation represents the most consequential leap in satellite navigation since GPS first went operational.',
     author: 'Elena Vance',
     role: 'Senior Aerospace Correspondent',
     outlet: 'Orbital Review',

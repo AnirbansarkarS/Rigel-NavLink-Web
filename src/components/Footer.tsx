@@ -42,7 +42,7 @@ export function Footer() {
             </h2>
             <p className="mt-2 max-w-sm text-sm leading-relaxed text-[#9aa4b2]">
               Receive constellation launch milestones, engineering dispatches, and
-              Pulsar ecosystem updates.
+              Rigel NavLink ecosystem updates.
             </p>
 
             {submitted ? (
@@ -100,11 +100,11 @@ export function Footer() {
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-7 lg:pl-12">
             <div>
               <h3 className="text-xs font-semibold tracking-widest text-[#647084] uppercase">
-                Pulsar
+                Platform
               </h3>
               <ul className="mt-4 space-y-3 text-sm text-[#9aa4b2]">
                 <li>
-                  <Link to="/pulsar" className="transition-colors hover:text-[#00e5ff]">
+                  <Link to="/constellation" className="transition-colors hover:text-[#00e5ff]">
                     Constellation
                   </Link>
                 </li>
@@ -114,13 +114,13 @@ export function Footer() {
                   </Link>
                 </li>
                 <li>
-                  <Link to="/pulsar#devices" className="transition-colors hover:text-[#00e5ff]">
-                    Compatible Devices
+                  <Link to="/download" className="transition-colors hover:text-[#00e5ff]">
+                    Downloads &amp; SDK
                   </Link>
                 </li>
                 <li>
-                  <Link to="/technology#verified" className="transition-colors hover:text-[#00e5ff]">
-                    Pulsar Verified
+                  <Link to="/login" className="transition-colors hover:text-[#00e5ff]">
+                    Operator Portal
                   </Link>
                 </li>
               </ul>
@@ -132,8 +132,13 @@ export function Footer() {
               </h3>
               <ul className="mt-4 space-y-3 text-sm text-[#9aa4b2]">
                 <li>
+                  <Link to="/about" className="transition-colors hover:text-[#00e5ff]">
+                    About Us
+                  </Link>
+                </li>
+                <li>
                   <Link to="/news" className="transition-colors hover:text-[#00e5ff]">
-                    News & Updates
+                    News &amp; Updates
                   </Link>
                 </li>
                 <li>
@@ -156,6 +161,24 @@ export function Footer() {
               <ul className="mt-4 space-y-3 text-sm text-[#9aa4b2]">
                 <li>
                   <a
+                    href="https://www.instagram.com/rigelnavlink"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="transition-colors hover:text-[#00e5ff]"
+                  >
+                    Instagram
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="mailto:rigelnavlink@gmail.com"
+                    className="transition-colors hover:text-[#00e5ff]"
+                  >
+                    rigelnavlink@gmail.com
+                  </a>
+                </li>
+                <li>
+                  <a
                     href="https://www.linkedin.com"
                     target="_blank"
                     rel="noreferrer"
@@ -172,16 +195,6 @@ export function Footer() {
                     className="transition-colors hover:text-[#00e5ff]"
                   >
                     X / Twitter
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="https://www.youtube.com"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="transition-colors hover:text-[#00e5ff]"
-                  >
-                    YouTube
                   </a>
                 </li>
               </ul>
@@ -230,4 +243,3 @@ export function Footer() {
     </footer>
   );
 }
-

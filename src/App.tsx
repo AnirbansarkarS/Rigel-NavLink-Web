@@ -8,11 +8,15 @@ import {
 import { CustomCursor } from './components/CustomCursor';
 import { Footer } from './components/Footer';
 import { Navbar } from './components/Navbar';
+import { AuthProvider } from './context/AuthContext';
 import { useLenis } from './hooks/useLenis';
+import { AboutPage } from './pages/AboutPage';
 import { ContactPage } from './pages/ContactPage';
+import { DownloadPage } from './pages/DownloadPage';
 import { HomePage } from './pages/HomePage';
+import { LoginPage } from './pages/LoginPage';
 import { NewsPage } from './pages/NewsPage';
-import { PulsarPage } from './pages/PulsarPage';
+import { ConstellationPage } from './pages/ConstellationPage';
 import { TechnologyPage } from './pages/TechnologyPage';
 
 function ScrollManager() {
@@ -55,8 +59,11 @@ function AppShell() {
       >
         <Routes>
           <Route path="/" element={<HomePage />} />
-          <Route path="/pulsar" element={<PulsarPage />} />
+          <Route path="/constellation" element={<ConstellationPage />} />
           <Route path="/technology" element={<TechnologyPage />} />
+          <Route path="/download" element={<DownloadPage />} />
+          <Route path="/about" element={<AboutPage />} />
+          <Route path="/login" element={<LoginPage />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/news" element={<NewsPage />} />
           <Route path="*" element={<HomePage />} />
@@ -70,11 +77,12 @@ function AppShell() {
 
 export function App() {
   return (
-    <BrowserRouter>
-      <AppShell />
-    </BrowserRouter>
+    <AuthProvider>
+      <BrowserRouter>
+        <AppShell />
+      </BrowserRouter>
+    </AuthProvider>
   );
 }
 
 export default App;
-

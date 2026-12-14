@@ -56,7 +56,7 @@ export function ShowcaseBannerSection() {
               </h2>
               <p className="mt-5 text-base leading-relaxed text-[#eef2f8]/80 sm:text-lg">
                 Power grids, telecommunications backbones, and autonomous ports
-                rely on sub-microsecond synchronization. Pulsar provides an
+                rely on sub-microsecond synchronization. Rigel NavLink provides an
                 independent space-based layer resilient to jamming and spoofing.
               </p>
               <div className="mt-8">

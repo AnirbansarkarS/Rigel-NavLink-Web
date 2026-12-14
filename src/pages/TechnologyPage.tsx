@@ -14,7 +14,7 @@ const pillars = [
   {
     id: 'verified',
     icon: Lock,
-    title: 'Pulsar Verified Authentication',
+    title: 'NavLink Verified Authentication',
     description:
       'Every navigation message is cryptographically signed in orbit, allowing receivers to reject spoofed coordinates at the physical layer.',
   },
@@ -37,7 +37,7 @@ const pillars = [
 export function TechnologyPage() {
   useDocumentTitle(
     'Technology — Rigel NavLink',
-    'Discover how Pulsar achieves centimeter-level accuracy, cryptographic authentication, and resilient LEO timing.'
+    'Discover how Rigel NavLink achieves centimeter-level accuracy, cryptographic authentication, and resilient LEO timing.'
   );
 
   return (
@@ -52,7 +52,7 @@ export function TechnologyPage() {
           </h1>
           <p className="mt-6 max-w-2xl text-base leading-relaxed text-[#9aa4b2] sm:text-xl">
             From custom atomic timing references in orbit to cryptographic key
-            attestation on silicon, every layer of Pulsar is built for missions
+            attestation on silicon, every layer of Rigel NavLink is built for missions
             that cannot tolerate drift or deception.
           </p>
         </Reveal>
@@ -87,7 +87,7 @@ export function TechnologyPage() {
           <div className="flex flex-col items-start justify-between gap-6 rounded-3xl border border-white/10 bg-[#080b12] p-8 sm:flex-row sm:items-center sm:p-12">
             <div>
               <h2 className="font-display text-2xl font-semibold text-[#eef2f8]">
-                Ready to evaluate Pulsar in your lab?
+                Ready to evaluate NavLink in your lab?
               </h2>
               <p className="mt-2 text-sm text-[#9aa4b2]">
                 Request signal simulation files, RF testbed access, or an
