@@ -1,4 +1,3 @@
-import { GraduationCap, Sparkles } from 'lucide-react';
 import { Reveal } from '../components/Reveal';
 
 const team = [
@@ -41,14 +40,6 @@ const advisor = {
   background: 'Associate Professor.',
   skills: ['ML', 'IT'],
 };
-
-const sineBenefits = [
-  'Funding, company registration and incubation',
-  'A professional and investor network',
-  'A mentor network',
-  'Manufacturing and lab accessibility',
-  'A deeptech environment',
-];
 
 function initials(name: string) {
   return name
@@ -155,45 +146,6 @@ export function TeamSection() {
             </ul>
           </Reveal>
         </div>
-
-        {/* Backed by SINE, IIT Bombay */}
-        <Reveal delay={0.1} className="mt-14">
-          <div className="overflow-hidden rounded-3xl border border-white/10 bg-[#0c1018] p-8 sm:p-12">
-            <div className="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
-              <div>
-                <p className="flex items-center gap-2 text-xs font-semibold tracking-[0.2em] text-[#00e5ff] uppercase">
-                  <Sparkles className="h-4 w-4" aria-hidden="true" />
-                  Backed by SINE, IIT Bombay
-                </p>
-                <h3 className="font-display mt-4 max-w-2xl text-2xl font-semibold tracking-tight text-[#eef2f8] sm:text-3xl">
-                  Big ideas need a launchpad.
-                </h3>
-                <p className="mt-3 max-w-2xl text-base leading-relaxed text-[#9aa4b2]">
-                  SINE provides the incubation backbone behind Rigel NavLink.
-                </p>
-              </div>
-
-              <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-[#00e5ff]/30 bg-[#00e5ff]/10 text-[#00e5ff]">
-                <GraduationCap className="h-7 w-7" aria-hidden="true" />
-              </span>
-            </div>
-
-            <ul className="mt-10 grid grid-cols-1 gap-x-8 gap-y-4 border-t border-white/10 pt-8 sm:grid-cols-2 lg:grid-cols-3">
-              {sineBenefits.map((benefit) => (
-                <li
-                  key={benefit}
-                  className="flex items-start gap-3 text-sm leading-relaxed text-[#9aa4b2]"
-                >
-                  <span
-                    aria-hidden="true"
-                    className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#00e5ff]"
-                  />
-                  {benefit}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </Reveal>
       </div>
     </section>
   );
