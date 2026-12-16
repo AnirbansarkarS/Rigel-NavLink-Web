@@ -52,17 +52,22 @@ function NavbarContent() {
           aria-label="Primary navigation"
           className="mx-auto flex max-w-7xl items-center justify-between px-6 lg:px-8"
         >
-          {/* Left: Rigel NavLink Logo */}
+          {/* Left: Round-Cut Rigel NavLink Logo */}
           <Link
             to="/"
-            className="group flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00e5ff]"
+            className="group flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00e5ff]"
             aria-label="Rigel NavLink Home"
           >
-            <img
-              src="/images/rigel-logo.jpg"
-              alt="Rigel NavLink"
-              className="h-11 w-auto object-contain mix-blend-screen transition-transform duration-300 group-hover:scale-105"
-            />
+            <span className="relative h-11 w-11 shrink-0 overflow-hidden rounded-full border border-white/20 bg-[#06080d] shadow-[0_0_20px_rgba(0,229,255,0.16)] transition-transform duration-300 group-hover:scale-105 group-hover:border-[#00e5ff]/60">
+              <img
+                src="/images/rigel-logo.jpg"
+                alt="Rigel NavLink"
+                className="h-full w-full scale-[1.35] object-cover object-[50%_38%]"
+              />
+            </span>
+            <span className="font-display text-sm font-semibold tracking-[0.18em] text-[#eef2f8] uppercase sm:text-base">
+              Rigel NavLink
+            </span>
           </Link>
 
           {/* Center: Desktop Links & Hover Dropdowns */}

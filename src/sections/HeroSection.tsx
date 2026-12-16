@@ -127,15 +127,6 @@ export function HeroSection() {
             <span>Watch the demo</span>
           </a>
         </motion.div>
-
-        <motion.p
-          initial={prefersReducedMotion ? false : { opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.9, delay: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-8 text-xs font-medium tracking-[0.2em] text-[#647084] uppercase"
-        >
-          Incubated at SINE, IIT Bombay
-        </motion.p>
       </motion.div>
     </section>
   );
