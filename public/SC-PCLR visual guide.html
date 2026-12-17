@@ -1,0 +1,608 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>SC-PCLR visual guide</title>
+<meta name="claude:search" content="An interactive visual guide to SC-PCLR, Predictive Continuous-LOS Routing for free-space optical satellite networks. Six levels from beam physics to a one-hour simulation, with sliders for satellite passes, handover dead time, hexagonal mesh routing and Monte Carlo runs. Also known as a laser inter-satellite link handover explainer.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Layout concept: a lab notebook for one idea. Narrow reading column, each level a section with
+   text and sliders beside a live diagram. Amber always means dead service, green means live,
+   violet means prepared-in-advance. */
+:root{
+  --bg:#F2F5F9; --panel:#FFFFFF; --ink:#0D1B2B; --mut:#4F6177; --line:#D3DCE7; --soft:#E6EDF5;
+  --accent:#0A7EA4; --live:#1C8F4E; --dead:#D2690A; --prep:#6444D0;
+  --display:"Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#08111B; --panel:#0F1B2A; --ink:#E7EFF8; --mut:#9CAEC3; --line:#22344A; --soft:#152538;
+    --accent:#38BDF8; --live:#4ADE80; --dead:#FBA73B; --prep:#A78BFA; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#08111B; --panel:#0F1B2A; --ink:#E7EFF8; --mut:#9CAEC3; --line:#22344A; --soft:#152538;
+  --accent:#38BDF8; --live:#4ADE80; --dead:#FBA73B; --prep:#A78BFA; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.6}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+.wrap{max-width:980px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+header.nav .wrap{display:flex;gap:6px;align-items:center;overflow-x:auto;padding-block:10px}
+header.nav b{font-family:var(--display);font-weight:700;margin-right:10px;white-space:nowrap}
+header.nav a{font-family:var(--mono);font-size:12px;color:var(--mut);text-decoration:none;padding:5px 10px;border:1px solid var(--line);border-radius:99px;white-space:nowrap}
+header.nav a:hover{color:var(--ink);border-color:var(--accent)}
+h1,h2,h3{font-family:var(--display);line-height:1.15;text-wrap:balance;margin:0}
+h1{font-size:clamp(2rem,5vw,3.1rem);font-weight:700;letter-spacing:-.01em}
+h2{font-size:clamp(1.4rem,3vw,1.9rem);font-weight:600}
+h3{font-size:1.05rem;font-weight:600;margin-bottom:6px}
+p{margin:0 0 12px;max-width:66ch}
+.hero{padding-block:44px 28px}
+.hero p.lead{font-size:1.15rem;color:var(--ink);margin-top:14px}
+.kicker{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+.note{font-size:13px;color:var(--mut)}
+section.level{padding-block:44px;border-top:1px solid var(--line)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);gap:28px;margin-top:18px}
+.stack{display:grid;gap:18px;margin-top:18px}
+@media (max-width:780px){.cols{grid-template-columns:minmax(0,1fr)}}
+.take{border-left:3px solid var(--accent);padding:2px 0 2px 12px;margin-top:14px;font-weight:500;max-width:60ch}
+.ctl{display:grid;gap:4px;margin-bottom:12px}
+.ctl .row{display:flex;justify-content:space-between;gap:10px;font-size:13px}
+.ctl output{font-family:var(--mono);color:var(--ink)}
+.ctl label{color:var(--mut)}
+.ctl input[type=range]{width:100%;accent-color:var(--accent);min-width:0}
+.ctl select{font:inherit;padding:7px 8px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);min-width:0}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+button{font:inherit;font-size:13px;padding:7px 13px;border-radius:6px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--accent)}
+button.on{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.fig{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px}
+.fig svg{display:block;width:100%;min-width:600px;height:auto}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:12px}
+.stat{border-left:2px solid var(--line);padding:2px 0 2px 10px}
+.stat .v{font-family:var(--mono);font-size:1.25rem;font-weight:500}
+.stat .l{font-size:12px;color:var(--mut);line-height:1.35}
+.stat.dead{border-color:var(--dead)} .stat.live{border-color:var(--live)} .stat.prep{border-color:var(--prep)}
+.bar{display:flex;height:44px;border-radius:6px;overflow:hidden;border:1px solid var(--line);background:var(--soft)}
+.bar div{min-width:2px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:12.5px;color:var(--mut)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.tbl{overflow-x:auto;margin-top:12px}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:13px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-family:var(--mono);font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--mut);font-weight:500}
+td.num{font-family:var(--mono)}
+.tag{font-family:var(--mono);font-size:11px;padding:2px 6px;border-radius:4px;border:1px solid var(--line)}
+.tag.p0{border-color:var(--accent);color:var(--accent)} .tag.p1{border-color:var(--live);color:var(--live)} .tag.p2{border-color:var(--prep);color:var(--prep)} .tag.rej{border-color:var(--dead);color:var(--dead)}
+ol.steps{margin:8px 0 0;padding-left:20px;max-width:66ch}
+ol.steps li{margin-bottom:6px}
+.stage{font-size:13.5px;min-height:3.2em;margin-top:10px;display:grid;gap:2px}
+.stage b{font-weight:600}
+/* svg text and strokes take tokens */
+svg text{font-family:var(--mono);font-size:11.5px;fill:var(--mut)}
+svg text.k{fill:var(--ink)} svg text.big{font-size:13px;fill:var(--ink)}
+svg .ln{stroke:var(--line);fill:none} svg .ink{stroke:var(--ink);fill:none}
+svg .halo{paint-order:stroke;stroke:var(--panel);stroke-width:3px}
+.glossary{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px 24px;margin-top:16px}
+.glossary dt{font-family:var(--mono);font-size:13px;color:var(--accent)} .glossary dd{margin:0 0 4px;font-size:13.5px;color:var(--mut)}
+footer{padding-block:34px 56px;border-top:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+
+<header class="nav"><div class="wrap">
+  <b>SC-PCLR</b>
+  <a href="#l1">1 Beam</a><a href="#l2">2 Pass</a><a href="#l3">3 Reactive</a><a href="#l4">4 SC-PCLR</a><a href="#l5">5 Mesh</a><a href="#l6">6 One hour</a><a href="#l7">Limits</a>
+</div></header>
+
+<main>
+<div class="wrap">
+<div class="hero">
+  <div class="kicker">StarConnectNet · routing layer</div>
+  <h1>SC-PCLR, from first principles</h1>
+  <p class="lead">SC-PCLR does not make light travel faster. It stops an optical link from going dark at the handover, by preparing the next link while the current one still works.</p>
+  <p>Predictive Continuous-LOS Routing is explained here in six levels. Every diagram reacts to the sliders. The numbers use the same inputs as the spreadsheet SC-PCLR_Latency_Model.xlsx, so the two always agree.</p>
+  <div class="btns" id="scen" role="group" aria-label="Input scenario"></div>
+  <p class="note">This is a model with assumed timings. No StarConnectNet link or simulator result exists yet, so read it as a way to understand the idea, not as a measurement.</p>
+</div>
+</div>
+
+<!-- LEVEL 1 -->
+<section class="level" id="l1"><div class="wrap">
+  <div class="kicker">Level 1 · the beam</div>
+  <h2>Why use a laser, and why is it hard to aim?</h2>
+  <div class="cols">
+    <div>
+      <p>A radio dish spreads its energy over a wide patch of ground, so every user in that patch shares one channel. A 1550 nm laser has a wavelength about 16,000 times shorter, so through the same size of aperture its beam is far narrower.</p>
+      <p>A narrow beam is a private, high-capacity channel. The price is aiming: if the beam misses the receiver, there is no signal at all.</p>
+      <div class="ctl" data-ctl="aperture" data-label="Optical aperture" data-min="2" data-max="40" data-step="1" data-unit=" cm"></div>
+      <div class="ctl" data-ctl="range" data-label="Distance to the receiver" data-min="500" data-max="2500" data-step="50" data-unit=" km"></div>
+      <div class="stats" id="s1"></div>
+      <p class="take">Narrow beam gives capacity and privacy. It also means the terminal must keep pointing within a few microradians.</p>
+    </div>
+    <div class="fig" id="f1"></div>
+  </div>
+  <p class="note" style="margin-top:12px">Beam size uses the diffraction limit, angle = 1.22 × wavelength ÷ aperture, for a 1550 nm laser. The radio example is a Ku-band dish, 12 GHz with a 50 cm aperture. Both are ideal figures.</p>
+</div></section>
+
+<!-- LEVEL 2 -->
+<section class="level" id="l2"><div class="wrap">
+  <div class="kicker">Level 2 · the pass</div>
+  <h2>A LEO satellite is overhead for only a few minutes</h2>
+  <div class="cols">
+    <div>
+      <p>At 550 km a satellite circles the Earth in about 95 minutes. From one ground station it rises, crosses the sky and sets within minutes.</p>
+      <p>A laser link needs line of sight (LOS) and a decent elevation. Near the horizon the beam crosses more atmosphere and a longer distance, so the usable window is shorter than the time the satellite is visible.</p>
+      <div class="ctl" data-ctl="h" data-label="Orbit altitude" data-min="400" data-max="1200" data-step="10" data-unit=" km"></div>
+      <div class="ctl" data-ctl="emin" data-label="Minimum elevation for a usable link" data-min="5" data-max="60" data-step="1" data-unit="°"></div>
+      <div class="ctl" data-ctl="passfrac" data-label="Typical pass as a fraction of an overhead pass" data-min="0.3" data-max="1" data-step="0.05" data-unit=""></div>
+      <div class="ctl" data-ctl="tcur" data-label="Time since the satellite passed overhead" data-min="-500" data-max="500" data-step="1" data-unit=" s"></div>
+      <div class="btns"><button id="play2">Play the pass</button></div>
+    </div>
+    <div>
+      <div class="fig" id="f2"></div>
+      <div class="stats" id="s2"></div>
+    </div>
+  </div>
+  <p class="take">Every link has a built-in expiry time. The deck calls the remaining usable time Tij, and because orbits are predictable it can be estimated in advance.</p>
+</div></section>
+
+<!-- LEVEL 3 -->
+<section class="level" id="l3"><div class="wrap">
+  <div class="kicker">Level 3 · the problem</div>
+  <h2>What a reactive protocol does when the link ends</h2>
+  <p>A reactive protocol waits for the link to fail and only then starts working. Service is dead for the whole sequence below. The slider values start from the spreadsheet scenario you picked at the top.</p>
+  <div class="cols">
+    <div>
+      <div class="ctl" data-ctl="telem" data-label="Link telemetry rate" data-min="0.5" data-max="10" data-step="0.5" data-unit=" Hz"></div>
+      <div class="ctl" data-ctl="nconf" data-label="Samples to confirm degradation" data-min="1" data-max="6" data-step="1" data-unit=""></div>
+      <div class="ctl" data-ctl="troute" data-label="Route discovery" data-min="0.1" data-max="5" data-step="0.1" data-unit=" s"></div>
+      <div class="ctl" data-ctl="tacq" data-label="Cold acquisition (searching for the next satellite)" data-min="1" data-max="60" data-step="1" data-unit=" s"></div>
+    </div>
+    <div>
+      <h3>Dead service after the link fails</h3>
+      <div class="bar" id="bar3" role="img" aria-label="Reactive recovery sequence"></div>
+      <div class="legend" id="leg3"></div>
+      <div class="stats" id="s3"></div>
+    </div>
+  </div>
+  <p class="take">Most of the dead time is the search for the next satellite. A reactive protocol cannot start that search early, because it only learns it needs it after the failure.</p>
+</div></section>
+
+<!-- LEVEL 4 -->
+<section class="level" id="l4"><div class="wrap">
+  <div class="kicker">Level 4 · SC-PCLR</div>
+  <h2>Use the visibility window to prepare the handover</h2>
+  <p>LEO motion is fast but predictable. SC-PCLR changes the routing question from "which link is best right now?" to "which path will stay usable for the time I need?". It then spends the window before expiry getting ready.</p>
+  <ol class="steps">
+    <li><b>Predict.</b> Estimate how many seconds each link stays usable from orbital state and live telemetry.</li>
+    <li><b>Pre-compute.</b> Drop links that fail the hard limits and score the rest, so the next path is already chosen.</li>
+    <li><b>Pre-acquire.</b> Aim at the next satellite while the current one still carries traffic.</li>
+    <li><b>Hand over.</b> Switch at the predicted moment, early enough that the new lock finishes as the old link ends.</li>
+    <li><b>Continue.</b> Release the old link, promote the prepared path and start preparing the next reserve.</li>
+  </ol>
+  <div class="stack">
+    <div class="fig" id="f4"></div>
+    <div class="btns"><button id="play4">Play the handover</button></div>
+    <div class="ctl" data-ctl="t4" data-label="Time relative to the moment link A expires" data-min="-60" data-max="60" data-step="0.1" data-unit=" s"></div>
+    <div class="stage" id="stage4" aria-live="polite"></div>
+    <div class="cols">
+      <div>
+        <div class="ctl" data-ctl="pmiss" data-label="Prediction miss probability" data-min="0" data-max="1" data-step="0.01" data-unit=""></div>
+        <div class="ctl" data-sel="nterm" data-label="Ground optical terminals" data-opts="1:One terminal (the deck design),2:Two terminals (make-before-break)"></div>
+        <div class="ctl" data-sel="nsat" data-label="Satellites prepared ahead" data-opts="3:Three (next + reserve),2:Two (next only)"></div>
+        <div class="ctl" data-ctl="rho" data-label="Chance the reserve fails too, once the first has failed (shared cause, e.g. cloud)" data-min="0" data-max="1" data-step="0.05" data-unit=""></div>
+      </div>
+      <div>
+        <div class="ctl" data-ctl="tslew" data-label="Slew time to the next satellite (one terminal)" data-min="0.05" data-max="1" data-step="0.05" data-unit=" s"></div>
+        <div class="ctl" data-ctl="tacqpre" data-label="Acquisition time with pointing pre-aimed" data-min="0.1" data-max="3" data-step="0.1" data-unit=" s"></div>
+      </div>
+    </div>
+    <div class="stats" id="s4"></div>
+  </div>
+  <p class="take">The dead time shrinks from the full search to just the slew-and-lock. If a prediction misses, the system falls back to the reactive sequence, so prediction quality decides how much of the gain is real.</p>
+</div></section>
+
+<!-- LEVEL 5 -->
+<section class="level" id="l5"><div class="wrap">
+  <div class="kicker">Level 5 · the mesh and the route</div>
+  <h2>Choose a path that will last, not just a path that is short</h2>
+  <p>StarConnectNet proposes a regular mesh. Every satellite keeps exactly three optical neighbours, and six satellites close into one hexagon that tiles with others. Because the degree is fixed, a satellite's routing decision looks at three neighbours whatever the constellation size (O(1)), and walking the whole mesh grows only linearly (O(N)).</p>
+  <p>A multi-hop route lives only as long as its shortest-lived hop. SC-PCLR first rejects paths that cannot last the interval you need, then scores the rest on capacity, lifetime, power margin, latency and load. The best three become active (P0), prepared (P1) and reserve (P2). Move the clock forward to watch links age.</p>
+  <div class="stack">
+    <div class="cols">
+      <div>
+        <div class="ctl" data-ctl="tnow" data-label="Seconds from now" data-min="0" data-max="190" data-step="1" data-unit=" s"></div>
+        <div class="ctl" data-ctl="reqint" data-label="Interval the traffic needs the path to last" data-min="10" data-max="120" data-step="5" data-unit=" s"></div>
+        <div class="ctl" data-sel="preset" data-str="1" data-label="Traffic class (changes the scoring weights)" data-opts="balanced:Balanced,bulk:Bulk transfer,interactive:Interactive (latency first)"></div>
+        <div class="legend">
+          <span><i style="background:var(--accent)"></i>P0 active</span>
+          <span><i style="background:var(--live)"></i>P1 prepared</span>
+          <span><i style="background:var(--prep)"></i>P2 reserve</span>
+          <span><i style="background:var(--dead);opacity:.6"></i>shortest path, ignoring lifetime</span>
+        </div>
+        <div class="stats" id="s5"></div>
+      </div>
+      <div class="fig" id="f5"></div>
+    </div>
+    <div class="tbl" id="t5"></div>
+  </div>
+  <p class="take">The shortest path wins on distance but can expire first. SC-PCLR gives up some propagation delay for a path that survives, and keeps a second one ready.</p>
+</div></section>
+
+<!-- LEVEL 6 -->
+<section class="level" id="l6"><div class="wrap">
+  <div class="kicker">Level 6 · one hour</div>
+  <h2>Put it together: an hour of handovers</h2>
+  <p>This run uses the pass length from Level 2 and the timings from Levels 3 and 4. Each tick is one ground-link handover. With three satellites the second one is a prepared reserve. Amber width is dead service. A third approach, scheduled orbit-only prediction, is included because other systems already predict from orbits alone.</p>
+  <div class="cols">
+    <div>
+      <div class="ctl" data-ctl="pmiss" data-label="SC-PCLR miss probability" data-min="0" data-max="1" data-step="0.01" data-unit=""></div>
+      <div class="ctl" data-ctl="pmissorb" data-label="Orbit-only miss probability" data-min="0" data-max="1" data-step="0.01" data-unit=""></div>
+      <div class="ctl" data-ctl="tacq" data-label="Cold acquisition" data-min="1" data-max="60" data-step="1" data-unit=" s"></div>
+      <div class="ctl" data-sel="nterm" data-label="Ground optical terminals" data-opts="1:One terminal,2:Two terminals"></div>
+      <div class="ctl" data-sel="nsat" data-label="Satellites prepared ahead" data-opts="3:Three (next + reserve),2:Two (next only)"></div>
+      <div class="btns"><button id="rerun">Run another random hour</button></div>
+    </div>
+    <div>
+      <div class="fig" id="f6"></div>
+    </div>
+  </div>
+  <div class="tbl" id="t6"></div>
+  <p class="note" style="margin-top:10px">Mean added packet delay assumes packets that arrive during an outage are buffered and wait about half of it. "Model" is the formula result, "this run" is the random hour above, and "300-run mean" averages 300 random hours.</p>
+</div></section>
+
+<!-- LIMITS -->
+<section class="level" id="l7"><div class="wrap">
+  <div class="kicker">Reality check</div>
+  <h2>What this does and does not show</h2>
+  <ul style="max-width:68ch;padding-left:18px">
+    <li>Nothing here is measured. The decks state that no StarConnectNet link, terminal, simulation or benchmark exists yet.</li>
+    <li>The gain over reactive routing comes from the design. The gain over orbit-only scheduling depends on how much lower SC-PCLR's miss probability really is, which is unknown.</li>
+    <li>One ground terminal cannot hide the slew and short acquisition, so the prepared handover is about a second, not zero. A second terminal cuts it much further.</li>
+    <li>SC-PCLR does not shorten propagation delay. The shortest path can be faster at any instant.</li>
+  </ul>
+  <h3 style="margin-top:22px">Terms</h3>
+  <dl class="glossary">
+    <div><dt>LOS</dt><dd>Line of sight. An optical link needs a clear straight path.</dd></div>
+    <div><dt>Tij</dt><dd>Predicted remaining usable time of the link between nodes i and j.</dd></div>
+    <div><dt>T_P</dt><dd>Route lifetime, the smallest Tij along the path.</dd></div>
+    <div><dt>Cold acquisition</dt><dd>Finding and locking onto a satellite with no prior pointing.</dd></div>
+    <div><dt>Dead time</dt><dd>Seconds with no service between losing one link and having the next.</dd></div>
+    <div><dt>Degree 3</dt><dd>Each satellite has exactly three optical neighbours.</dd></div>
+  </dl>
+</div></section>
+</main>
+
+<footer><div class="wrap note">Built from the StarConnectNet incubation deck and the FSO technology landscape review. Timings are assumptions listed in SC-PCLR_Latency_Model.xlsx.</div></footer>
+
+<script>
+/*CORE*/
+const C = 299792.458, RE = 6371, MU = 398600.4418;
+const BASE = {h:550, emin:25, passfrac:0.7, nterm:1, telem:1, nconf:3, tproc:0.05, tacq:10, ttrack:0.5, tsync:0.2, troute:1, tmargin:0.5, guard:3, tswitch:0.05, tslew:0.3, tacqpre:0.5, pmiss:0.10, pmissorb:0.20, procms:0.1, nsat:3, rho:0.3};
+const SCEN = {
+  Optimistic: {...BASE, emin:20, passfrac:0.9, telem:10, nconf:2, tproc:0.01, tacq:2, ttrack:0.2, tsync:0.05, troute:0.1, tmargin:0.2, guard:1, tswitch:0.01, tslew:0.05, tacqpre:0.1, pmiss:0.02, pmissorb:0.05, procms:0.05, rho:0.2},
+  Base: {...BASE},
+  Conservative: {...BASE, emin:40, passfrac:0.5, telem:1, nconf:5, tproc:0.2, tacq:60, ttrack:2, tsync:1, troute:5, tmargin:2, guard:10, tswitch:0.2, tslew:1, tacqpre:3, pmiss:0.30, pmissorb:0.40, procms:0.5, rho:0.5}
+};
+function geom(h, emin){
+  const a = RE + h, T = 2*Math.PI*Math.sqrt(a**3/MU), n = 2*Math.PI/T, e = emin*Math.PI/180;
+  const lam = Math.acos(RE*Math.cos(e)/a) - e;
+  return {a, T, n, lam, maxWin: 2*lam/n, slant: Math.sqrt(RE*RE + a*a - 2*RE*a*Math.cos(lam)), phiH: Math.acos(RE/a)};
+}
+function elevAt(phi, a){ return Math.atan2(Math.cos(phi) - RE/a, Math.sin(Math.abs(phi)))*180/Math.PI; }
+function slantAt(phi, a){ return Math.sqrt(RE*RE + a*a - 2*RE*a*Math.cos(phi)); }
+function model(S){
+  const g = geom(S.h, S.emin), win = g.maxWin*S.passfrac;
+  const detect = S.nconf/S.telem + S.tproc;
+  const Ir = detect + S.troute + S.tacq + S.ttrack + S.tsync;
+  const Ih = S.nterm >= 2 ? S.tswitch : S.tslew + S.tacqpre + S.tsync;
+  const Th = S.tacq + S.ttrack + S.tsync + S.troute + S.tmargin, lead = Th + S.guard;
+  const fits = win >= lead, ses = 3600, ev = ses/win;
+  const tfail = S.nterm >= 2 ? S.tswitch : S.tslew + S.tacqpre;
+  const E = p => { const q = fits ? p : 1; return {EI:(1-q)*Ih + q*Ir, EI2:(1-q)*Ih*Ih + q*Ir*Ir, q}; };
+  /* three satellites: a failed first attempt is retried on the prepared reserve. rho = chance the reserve fails too, given the first failed */
+  const E3 = p => { if(!fits) return {EI:Ir, EI2:Ir*Ir, q:1, q2:1};
+    const q2 = S.rho + (1-S.rho)*p, retry = tfail + Ih;
+    return {EI:(1-p)*Ih + p*((1-q2)*retry + q2*Ir), EI2:(1-p)*Ih*Ih + p*((1-q2)*retry*retry + q2*Ir*Ir), q:p*q2, q2}; };
+  const fin = o => ({...o, total: ev*o.EI, avail: Math.max(0, 1 - ev*o.EI/ses), delay: ev*o.EI2/(2*ses)*1000});
+  const sc2 = fin(E(S.pmiss)), sc3 = fin(E3(S.pmiss));
+  return {g, win, detect, Ir, Ih, Th, lead, fits, ev, tfail,
+    rea: fin({EI:Ir, EI2:Ir*Ir, q:1}), sch: fin(E(S.pmissorb)), sc2, sc3, sc: S.nsat >= 3 ? sc3 : sc2};
+}
+function mulberry(a){ return function(){ a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a>>>15, 1 | a); t = t + Math.imul(t ^ t>>>7, 61 | t) ^ t; return ((t ^ t>>>14) >>> 0)/4294967296; }; }
+function simHour(m, S, seed){
+  const r = mulberry(seed), n = Math.floor(3600/m.win);
+  const mk = p => { const q = m.fits ? p : 1, out = []; for(let k=1;k<=n;k++){ out.push({t:k*m.win, d: r() < q ? m.Ir : m.Ih}); } return out; };
+  const mk3 = p => { const out = []; for(let k=1;k<=n;k++){
+    let d; if(!m.fits) d = m.Ir; else if(r() >= p) d = m.Ih; else { const q2 = S.rho + (1-S.rho)*p; d = r() < q2 ? m.Ir : m.tfail + m.Ih; }
+    out.push({t:k*m.win, d}); } return out; };
+  const rea = []; for(let k=1;k<=n;k++) rea.push({t:k*m.win, d:m.Ir});
+  const sc2 = mk(S.pmiss), sc3 = mk3(S.pmiss);
+  return {rea, sch: mk(S.pmissorb), sc2, sc3, sc: S.nsat >= 3 ? sc3 : sc2};
+}
+function runStats(evs){
+  const tot = evs.reduce((s,e)=>s+e.d, 0), sq = evs.reduce((s,e)=>s+e.d*e.d, 0);
+  return {n: evs.length, total: tot, avail: Math.max(0, 1 - tot/3600), delay: sq/(2*3600)*1000};
+}
+/* mesh: [from, to, km, seconds left at t=0, Gbps, load, margin dB] */
+const EDGES = [
+  ['G','S1',900,190,100,0.5,6], ['G','S2',1100,260,80,0.3,4],
+  ['S1','S2',1500,500,100,0.4,7], ['S2','S3',1700,420,60,0.2,8], ['S3','S4',1600,380,100,0.3,7],
+  ['S4','S5',1500,300,100,0.6,6], ['S5','S6',1800,520,80,0.2,9], ['S6','S1',1700,330,100,0.5,5],
+  ['S4','D',1000,160,100,0.4,4], ['S5','D',1200,280,60,0.3,6]
+].map(([a,b,d,T0,cap,load,mar]) => ({a,b,d,T0,cap,load,mar,key:a+'-'+b}));
+function allPaths(){
+  const adj = {}; EDGES.forEach(e => { (adj[e.a] = adj[e.a] || []).push([e.b,e]); (adj[e.b] = adj[e.b] || []).push([e.a,e]); });
+  const out = [];
+  (function dfs(node, seen, nodes, edges){
+    if(node === 'D'){ out.push({nodes: nodes.slice(), edges: edges.slice()}); return; }
+    for(const [nx,e] of adj[node]){ if(seen.has(nx)) continue; seen.add(nx); nodes.push(nx); edges.push(e); dfs(nx, seen, nodes, edges); nodes.pop(); edges.pop(); seen.delete(nx); }
+  })('G', new Set(['G']), ['G'], []);
+  return out;
+}
+const PATHS = allPaths();
+const PRESET = {balanced:{wC:.20,wT:.35,wR:.20,wL:.15,wQ:.10}, bulk:{wC:.35,wT:.35,wR:.15,wL:.05,wQ:.10}, interactive:{wC:.10,wT:.20,wR:.15,wL:.45,wQ:.10}};
+function evalPaths(t, req, preset, procms){
+  const w = PRESET[preset] || PRESET.balanced;
+  const all = PATHS.map(p => {
+    const rem = p.edges.map(e => e.T0 - t), T = Math.min(...rem);
+    const dist = p.edges.reduce((s,e)=>s+e.d, 0);
+    return {nodes:p.nodes, edges:p.edges, alive:T>0, T, dist, hops:p.edges.length,
+      lat: dist/C*1000 + p.edges.length*procms,
+      cap: Math.min(...p.edges.map(e=>e.cap)), load: Math.max(...p.edges.map(e=>e.load)), mar: Math.min(...p.edges.map(e=>e.mar))};
+  }).filter(p => p.alive);
+  if(!all.length) return {all:[], valid:[], short:null};
+  const mx = f => Math.max(...all.map(f));
+  const mC = mx(p=>p.cap), mT = mx(p=>p.T), mM = Math.max(mx(p=>p.mar), 0.0001), mL = mx(p=>p.lat);
+  all.forEach(p => {
+    p.ok = p.T >= req;
+    p.U = w.wC*p.cap/mC + w.wT*p.T/mT + w.wR*Math.max(p.mar,0)/mM - w.wL*p.lat/mL - w.wQ*p.load;
+    p.name = p.nodes.join('→');
+  });
+  const valid = all.filter(p=>p.ok).sort((a,b)=>b.U-a.U);
+  const short = all.slice().sort((a,b)=>a.lat-b.lat)[0];
+  return {all, valid, short};
+}
+/*ENDCORE*/
+
+/* ---------- page state and controls ---------- */
+let S = {...BASE, aperture:10, range:1200, tcur:-90, t4:-8, tnow:0, reqint:60, preset:'balanced', seed:7, scen:'Base'};
+const $ = id => document.getElementById(id);
+const fmt = (x, d=1) => Number(x).toLocaleString('en-US', {minimumFractionDigits:d, maximumFractionDigits:d});
+let uid = 0;
+function buildControls(){
+  document.querySelectorAll('[data-ctl]').forEach(el => {
+    const k = el.dataset.ctl, id = 'c' + (uid++);
+    el.innerHTML = `<div class="row"><label for="${id}">${el.dataset.label}</label><output data-out="${k}"></output></div>` +
+      `<input id="${id}" type="range" data-key="${k}" min="${el.dataset.min}" max="${el.dataset.max}" step="${el.dataset.step}" data-unit="${el.dataset.unit}">`;
+  });
+  document.querySelectorAll('[data-sel]').forEach(el => {
+    const k = el.dataset.sel, id = 'c' + (uid++), str = el.dataset.str ? ' data-str="1"' : '';
+    const opts = el.dataset.opts.split(',').map(o => { const [v,l] = o.split(':'); return `<option value="${v}">${l}</option>`; }).join('');
+    el.innerHTML = `<div class="row"><label for="${id}">${el.dataset.label}</label></div><select id="${id}" data-key="${k}"${str}>${opts}</select>`;
+  });
+  const sc = $('scen');
+  sc.innerHTML = '<span class="note" style="align-self:center">Spreadsheet inputs:</span>' + Object.keys(SCEN).map(n => `<button data-scen="${n}">${n}</button>`).join('');
+}
+function syncAll(){
+  document.querySelectorAll('[data-key]').forEach(el => {
+    const k = el.dataset.key; if(S[k] === undefined) return;
+    if(String(el.value) !== String(S[k])) el.value = S[k];
+    const out = document.querySelector(`[data-out="${k}"]`);
+  });
+  document.querySelectorAll('[data-out]').forEach(o => {
+    const k = o.dataset.out, inp = document.querySelector(`input[data-key="${k}"]`);
+    const step = parseFloat(inp.step), d = step >= 1 ? 0 : (step >= 0.1 ? 1 : 2);
+    o.textContent = fmt(S[k], d) + (inp.dataset.unit || '');
+  });
+  document.querySelectorAll('[data-scen]').forEach(b => b.classList.toggle('on', b.dataset.scen === S.scen));
+}
+document.addEventListener('input', e => {
+  const el = e.target, k = el.dataset && el.dataset.key; if(!k) return;
+  S[k] = el.dataset.str ? el.value : parseFloat(el.value);
+  if(k === 'tcur' || k === 't4') stopPlay();
+  S.scen = ''; renderAll();
+});
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-scen]');
+  if(b){ const keep = {aperture:S.aperture, range:S.range, tcur:S.tcur, t4:S.t4, tnow:S.tnow, reqint:S.reqint, preset:S.preset, seed:S.seed};
+    S = {...SCEN[b.dataset.scen], ...keep, scen:b.dataset.scen}; renderAll(); }
+});
+
+/* ---------- Level 1 ---------- */
+function r1(){
+  const D = S.aperture/100, lam = 1.55e-6, th = 1.22*lam/D;
+  const spot = th*S.range*1000, rf = 1.22*0.025/0.5*S.range;
+  $('s1').innerHTML =
+    `<div class="stat live"><div class="v">${fmt(spot, spot<100?1:0)} m</div><div class="l">laser spot at ${fmt(S.range,0)} km</div></div>` +
+    `<div class="stat dead"><div class="v">${fmt(rf,0)} km</div><div class="l">radio footprint at the same distance</div></div>` +
+    `<div class="stat"><div class="v">${fmt(th*1e6,1)} µrad</div><div class="l">beam angle, about ${fmt(th*1e6,1)} mm sideways per km</div></div>`;
+  $('f1').innerHTML = `<svg viewBox="0 0 640 300" role="img" aria-label="A radio beam spreads over many users while a laser beam reaches one receiver">
+    <text x="150" y="22" text-anchor="middle" class="big">Radio</text>
+    <text x="490" y="22" text-anchor="middle" class="big">Laser</text>
+    <polygon points="150,40 40,250 260,250" fill="var(--dead)" opacity=".22"/>
+    <polygon points="150,40 40,250 260,250" fill="none" stroke="var(--dead)" stroke-dasharray="4 3"/>
+    <polygon points="490,40 480,250 500,250" fill="var(--live)" opacity=".55"/>
+    <rect x="144" y="30" width="12" height="12" fill="var(--ink)"/><rect x="484" y="30" width="12" height="12" fill="var(--ink)"/>
+    <line x1="20" y1="250" x2="620" y2="250" class="ink"/>
+    ${[70,110,150,190,230].map(x=>`<circle cx="${x}" cy="266" r="6" fill="var(--dead)"/>`).join('')}
+    <text x="150" y="292" text-anchor="middle">five users share one channel</text>
+    <circle cx="490" cy="266" r="6" fill="var(--live)"/>
+    ${[430,450,530,550].map(x=>`<circle cx="${x}" cy="266" r="6" fill="none" stroke="var(--line)" stroke-width="2"/>`).join('')}
+    <text x="490" y="292" text-anchor="middle">one user, nobody else lit</text>
+    <text x="320" y="150" text-anchor="middle" class="halo">not to scale</text>
+  </svg>`;
+}
+
+/* ---------- Level 2 ---------- */
+let playing = null;
+function stopPlay(){ if(playing){ cancelAnimationFrame(playing.id); playing = null; $('play2').textContent = 'Play the pass'; $('play4').textContent = 'Play the handover'; } }
+function r2(){
+  const m = model(S), g = m.g, tH = g.phiH/g.n;
+  const inp = document.querySelector('input[data-key="tcur"]');
+  inp.min = Math.floor(-tH); inp.max = Math.ceil(tH);
+  S.tcur = Math.max(-tH, Math.min(tH, S.tcur)); inp.value = S.tcur;
+  const X = (phi) => { const el = elevAt(phi, g.a), s = phi < 0 ? -1 : 1; return [320 + s*(90-el)/90*290, 250 - 200*Math.sin(el*Math.PI/180), el]; };
+  const pts = [], use = [];
+  for(let i=-120;i<=120;i++){ const phi = i/120*g.phiH, [x,y] = X(phi); pts.push(x.toFixed(1)+','+y.toFixed(1)); if(Math.abs(phi) <= g.lam) use.push(x.toFixed(1)+','+y.toFixed(1)); }
+  const phi = S.tcur*g.n, [sx,sy,el] = X(phi), d = slantAt(phi, g.a), usable = Math.abs(phi) <= g.lam;
+  const left = usable ? (g.lam - phi)/g.n : 0;
+  const elMinX = [320 - (90-S.emin)/90*290, 320 + (90-S.emin)/90*290], elMinY = 250 - 200*Math.sin(S.emin*Math.PI/180);
+  $('f2').innerHTML = `<svg viewBox="0 0 640 300" role="img" aria-label="A satellite crossing the sky above a ground station">
+    <line x1="20" y1="250" x2="620" y2="250" class="ink"/>
+    <polyline points="${pts.join(' ')}" fill="none" stroke="var(--line)" stroke-width="2" stroke-dasharray="3 4"/>
+    <polyline points="${use.join(' ')}" fill="none" stroke="var(--live)" stroke-width="4"/>
+    <line x1="${elMinX[0]}" y1="${elMinY}" x2="${elMinX[1]}" y2="${elMinY}" stroke="var(--dead)" stroke-dasharray="5 4"/>
+    <text x="${elMinX[1]-4}" y="${elMinY-6}" text-anchor="end" style="fill:var(--dead)">minimum elevation ${S.emin}°</text>
+    <polygon points="320,236 312,250 328,250" fill="var(--ink)"/>
+    <text x="320" y="268" text-anchor="middle">ground station</text>
+    <text x="24" y="244">horizon</text><text x="620" y="244" text-anchor="end">horizon</text>
+    <line x1="320" y1="250" x2="${sx}" y2="${sy}" stroke="${usable?'var(--live)':'var(--mut)'}" stroke-width="${usable?2.5:1}" stroke-dasharray="${usable?'0':'4 4'}"/>
+    <circle cx="${sx}" cy="${sy}" r="9" fill="${usable?'var(--live)':'var(--panel)'}" stroke="var(--ink)" stroke-width="2"/>
+    <text x="${Math.min(560,Math.max(80,sx))}" y="${Math.max(18,sy-16)}" text-anchor="middle" class="k">LEO satellite</text>
+  </svg>`;
+  $('s2').innerHTML =
+    `<div class="stat ${usable?'live':'dead'}"><div class="v">${usable?'usable':'too low'}</div><div class="l">elevation ${fmt(el,0)}°</div></div>` +
+    `<div class="stat"><div class="v">${fmt(d,0)} km</div><div class="l">slant range, ${fmt(d/C*1000,1)} ms one way</div></div>` +
+    `<div class="stat live"><div class="v">${fmt(m.win,0)} s</div><div class="l">typical usable pass (overhead pass ${fmt(g.maxWin,0)} s)</div></div>` +
+    `<div class="stat"><div class="v">${usable?fmt(left,0)+' s':'-'}</div><div class="l">left before this link expires</div></div>`;
+}
+$('play2').addEventListener('click', () => {
+  if(playing){ stopPlay(); return; }
+  const g = geom(S.h, S.emin), tH = g.phiH/g.n; if(S.tcur >= tH - 2) S.tcur = -tH;
+  $('play2').textContent = 'Pause';
+  let last = null;
+  const step = ts => { if(last === null) last = ts; S.tcur += (ts-last)/1000*Math.max(8, tH/10); last = ts;
+    if(S.tcur >= tH){ S.tcur = tH; stopPlay(); } syncAll(); r2(); if(playing) playing.id = requestAnimationFrame(step); };
+  playing = {id: requestAnimationFrame(step)};
+});
+
+/* ---------- Level 3 ---------- */
+function r3(){
+  const m = model(S);
+  const seg = [['Detect the failure', m.detect, 0.45], ['Discover a route', S.troute, 0.62], ['Cold acquisition', S.tacq, 1], ['Tracking settles', S.ttrack, 0.7], ['Sync the new link', S.tsync, 0.55]];
+  $('bar3').innerHTML = seg.map(s => `<div style="flex:${s[1]} 0 0;background:var(--dead);opacity:${s[2]}" title="${s[0]} ${fmt(s[1],2)} s"></div>`).join('');
+  $('leg3').innerHTML = seg.map(s => `<span><i style="background:var(--dead);opacity:${s[2]}"></i>${s[0]} ${fmt(s[1],2)} s</span>`).join('');
+  $('s3').innerHTML =
+    `<div class="stat dead"><div class="v">${fmt(m.Ir,2)} s</div><div class="l">dead service per handover</div></div>` +
+    `<div class="stat"><div class="v">${fmt(S.tacq/m.Ir*100,0)}%</div><div class="l">of it is the cold search</div></div>` +
+    `<div class="stat"><div class="v">${fmt(m.Ir/m.win*100,1)}%</div><div class="l">of a ${fmt(m.win,0)} s pass is lost</div></div>`;
+}
+
+/* ---------- Level 4 ---------- */
+function niceStep(x){ const p = Math.pow(10, Math.floor(Math.log10(x))), r = x/p; return (r<1.5?1:r<3.5?2:r<7.5?5:10)*p; }
+function r4(){
+  const m = model(S), lead = m.lead, Ir = m.Ir, Ih = m.Ih;
+  const t0 = -(lead+5), t1 = Ir+8, X0 = 110, X1 = 700, x = t => X0 + (t-t0)/(t1-t0)*(X1-X0);
+  const inp = document.querySelector('input[data-key="t4"]'); inp.min = Math.floor(t0); inp.max = Math.ceil(t1);
+  S.t4 = Math.max(t0, Math.min(t1, S.t4)); inp.value = S.t4;
+  const yR = 78, yS = 160, h = 34, yAx = 222;
+  const q = m.fits ? m.sc.q : 1, st = niceStep((t1-t0)/6);
+  let ticks = ''; for(let t = Math.ceil(t0/st)*st; t <= t1; t += st){ ticks += `<line x1="${x(t)}" y1="${yAx}" x2="${x(t)}" y2="${yAx+5}" class="ln"/><text x="${x(t)}" y="${yAx+18}" text-anchor="middle">${t>0?'+':''}${fmt(t,t%1?1:0)}</text>`; }
+  const L = (a,b,y,fill,op=1) => `<rect x="${x(a)}" y="${y}" width="${Math.max(1.5,x(b)-x(a))}" height="${h}" fill="${fill}" opacity="${op}"/>`;
+  const sp = lead-Ih, stepT = [-lead, -lead+0.15*sp, -lead+0.4*sp, -Ih, 0];
+  const circ = stepT.map((t,i)=>`<circle cx="${x(t)}" cy="${yS-26}" r="9" fill="var(--panel)" stroke="var(--prep)" stroke-width="2"/><text x="${x(t)}" y="${yS-22}" text-anchor="middle" class="k">${i+1}</text>`).join('');
+  $('f4').innerHTML = `<svg viewBox="0 0 720 250" role="img" aria-label="Timeline comparing reactive and SC-PCLR handover around the moment link A expires">
+    <text x="8" y="${yR+h/2+4}" class="k">Reactive</text><text x="8" y="${yS+h/2+4}" class="k">SC-PCLR</text>
+    ${L(t0,0,yR,'var(--live)',.8)}${L(0,Ir,yR,'var(--dead)')}${L(Ir,t1,yR,'var(--live)',.8)}
+    <text x="${x(0)+Math.max(4,(x(Ir)-x(0))/2)-0}" y="${yR+h/2+4}" text-anchor="${x(Ir)-x(0)>60?'middle':'start'}" style="fill:#fff">${x(Ir)-x(0)>60?'dead '+fmt(Ir,1)+' s':''}</text>
+    ${L(t0,-Ih,yS,'var(--live)',.8)}
+    <rect x="${x(-lead)}" y="${yS-10}" width="${x(-Ih)-x(-lead)}" height="7" fill="var(--prep)"/>
+    ${L(-Ih,0,yS,'var(--dead)')}${L(0,t1,yS,'var(--live)',.8)}
+    <rect x="${x(0)}" y="${yS+h+8}" width="${Math.max(2,x(Ir)-x(0))}" height="12" fill="none" stroke="var(--dead)" stroke-dasharray="4 3"/>
+    <text x="${x(Ir)}" y="${yS+h+31}" text-anchor="end" style="fill:var(--dead)">${fmt(q*100,1)}% of handovers end in this full search</text>
+    <line x1="${x(0)}" y1="38" x2="${x(0)}" y2="${yAx}" stroke="var(--ink)" stroke-dasharray="2 3"/>
+    <text x="${x(0)}" y="32" text-anchor="middle" class="k">link A expires</text>
+    <text x="${x(-lead)+2}" y="${yS-48}" style="fill:var(--prep)">preparing: A still carries traffic</text>
+    ${circ}
+    <line x1="${X0}" y1="${yAx}" x2="${X1}" y2="${yAx}" class="ln"/>${ticks}
+    <text x="8" y="${yAx+18}">seconds</text>
+    <line x1="${x(S.t4)}" y1="44" x2="${x(S.t4)}" y2="${yAx}" stroke="var(--accent)" stroke-width="2"/>
+    <circle cx="${x(S.t4)}" cy="${yAx}" r="4" fill="var(--accent)"/>
+  </svg>`;
+  const t = S.t4; let rs, ss;
+  if(t < 0) rs = 'link healthy, nothing prepared'; else if(t < Ir){
+    const parts = [['detecting the failure', m.detect], ['discovering a route', S.troute], ['searching for the next satellite', S.tacq], ['tracking settles', S.ttrack], ['syncing', S.tsync]];
+    let c = 0; rs = ''; for(const [n,v] of parts){ c += v; if(t < c){ rs = 'dead, ' + n; break; } }
+  } else rs = 'back on satellite B';
+  if(t < -lead) ss = 'link healthy, monitoring and predicting'; else if(t < -Ih) ss = 'preparing: predict, score paths, aim at B. Satellite A still carries traffic'; else if(t < 0) ss = 'handover, dead for ' + fmt(Ih,2) + ' s'; else ss = 'on satellite B, preparing the next reserve';
+  $('stage4').innerHTML = `<div><b style="color:var(--dead)">Reactive:</b> ${rs}</div><div><b style="color:var(--prep)">SC-PCLR:</b> ${ss}</div>`;
+  const red = 1 - m.sc.EI/Ir;
+  $('s4').innerHTML =
+    `<div class="stat dead"><div class="v">${fmt(Ir,2)} s</div><div class="l">reactive dead time</div></div>` +
+    `<div class="stat prep"><div class="v">${fmt(Ih,2)} s</div><div class="l">SC-PCLR dead time when the prediction is right</div></div>` +
+    `<div class="stat live"><div class="v">${fmt(m.sc.EI,2)} s</div><div class="l">SC-PCLR expected, including misses</div></div>` +
+    `<div class="stat"><div class="v">${fmt(red*100,0)}%</div><div class="l">less dead time than reactive</div></div>` +
+    `<div class="stat prep"><div class="v">${fmt(m.sc2.EI,2)} s → ${fmt(m.sc3.EI,2)} s</div><div class="l">expected dead time with 2 satellites → 3 (a reserve is ready)</div></div>` +
+    `<div class="stat live"><div class="v">${fmt(m.sc2.q*100,1)}% → ${fmt(m.sc3.q*100,1)}%</div><div class="l">handovers that fall back to a full cold search</div></div>` +
+    `<div class="stat ${m.fits?'':'dead'}"><div class="v">${fmt(lead,1)} s</div><div class="l">lead needed, pass is ${fmt(m.win,0)} s: ${m.fits?'fits':'too short, falls back to reactive'}</div></div>`;
+}
+$('play4').addEventListener('click', () => {
+  if(playing){ stopPlay(); return; }
+  const m = model(S), t0 = -(m.lead+5), t1 = m.Ir+8; if(S.t4 >= t1 - 0.5) S.t4 = t0;
+  $('play4').textContent = 'Pause'; let last = null;
+  const step = ts => { if(last === null) last = ts; S.t4 += (ts-last)/1000*Math.max(2.5, (t1-t0)/14); last = ts;
+    if(S.t4 >= t1){ S.t4 = t1; stopPlay(); } syncAll(); r4(); if(playing) playing.id = requestAnimationFrame(step); };
+  playing = {id: requestAnimationFrame(step)};
+});
+
+/* ---------- Level 5 ---------- */
+const NP = {G:[360,38], S1:[300,111], S2:[420,111], S3:[480,215], S4:[420,319], S5:[300,319], S6:[240,215], D:[360,392]};
+function r5(){
+  const res = evalPaths(S.tnow, S.reqint, S.preset, S.procms), p0 = res.valid[0], p1 = res.valid[1], p2 = res.valid[2], sh = res.short;
+  const lineFor = (p, w, col, dash, op) => !p ? '' : p.edges.map(e => `<line x1="${NP[e.a][0]}" y1="${NP[e.a][1]}" x2="${NP[e.b][0]}" y2="${NP[e.b][1]}" stroke="${col}" stroke-width="${w}" ${dash?`stroke-dasharray="${dash}"`:''} stroke-linecap="round" opacity="${op||1}"/>`).join('');
+  const base = EDGES.map(e => { const rem = e.T0 - S.tnow, dead = rem <= 0, [x1,y1] = NP[e.a], [x2,y2] = NP[e.b];
+    const mx = (x1+x2)/2, my = (y1+y2)/2;
+    return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${dead?'var(--dead)':'var(--line)'}" stroke-width="2" ${dead?'stroke-dasharray="3 5"':''}/>` +
+      `<text x="${mx}" y="${my+4}" text-anchor="middle" class="halo" ${rem<S.reqint?'style="fill:var(--dead)"':''}>${dead?'gone':fmt(rem,0)+' s'}</text>`; }).join('');
+  const nodes = Object.entries(NP).map(([k,[x,y]]) => {
+    if(k === 'G') return `<polygon points="${x},${y-16} ${x-15},${y+10} ${x+15},${y+10}" fill="var(--ink)"/><text x="${x+22}" y="${y+4}" class="k">ground</text>`;
+    if(k === 'D') return `<rect x="${x-14}" y="${y-12}" width="28" height="24" fill="var(--ink)"/><text x="${x+22}" y="${y+4}" class="k">destination</text>`;
+    return `<circle cx="${x}" cy="${y}" r="15" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"/><text x="${x}" y="${y+4}" text-anchor="middle" class="k">${k}</text>`; }).join('');
+  const stubs = `<line x1="480" y1="215" x2="560" y2="215" stroke="var(--mut)" stroke-dasharray="4 4"/><line x1="240" y1="215" x2="160" y2="215" stroke="var(--mut)" stroke-dasharray="4 4"/>
+    <text x="565" y="219">third link to the next hexagon</text><text x="155" y="219" text-anchor="end">third link to the next hexagon</text>`;
+  $('f5').innerHTML = `<svg viewBox="0 0 720 420" role="img" aria-label="Hexagonal mesh of six satellites between a ground station and a destination, with the chosen paths highlighted">
+    ${base}${stubs}${lineFor(sh,12,'var(--dead)','',0.4)}${lineFor(p2,8,'var(--prep)','2 5')}${lineFor(p1,6,'var(--live)','7 5')}${lineFor(p0,3.5,'var(--accent)')}${nodes}
+  </svg>`;
+  const tg = (p,c) => p ? `<span class="tag ${c}">${p.name}</span>` : '<span class="tag rej">none</span>';
+  const shortWarn = sh && sh.T < S.reqint ? `expires in ${fmt(sh.T,0)} s` : `lasts ${fmt(sh?sh.T:0,0)} s`;
+  $('s5').innerHTML =
+    `<div class="stat"><div class="v" style="font-size:.95rem">${p0?p0.name:'no valid path'}</div><div class="l">P0 active, lasts ${p0?fmt(p0.T,0):'-'} s, ${p0?fmt(p0.lat,1):'-'} ms</div></div>` +
+    `<div class="stat dead"><div class="v" style="font-size:.95rem">${sh?sh.name:'-'}</div><div class="l">shortest path, ${sh?fmt(sh.lat,1):'-'} ms, ${shortWarn}</div></div>` +
+    `<div class="stat"><div class="v">${res.valid.length} of ${res.all.length}</div><div class="l">paths pass the lifetime filter</div></div>`;
+  const rows = res.all.slice().sort((a,b)=>b.U-a.U).map(p => {
+    const rank = res.valid.indexOf(p), tag = rank === 0 ? '<span class="tag p0">P0</span>' : rank === 1 ? '<span class="tag p1">P1</span>' : rank === 2 ? '<span class="tag p2">P2</span>' : (p.ok ? '' : '<span class="tag rej">too short-lived</span>');
+    return `<tr><td>${p.name}</td><td class="num">${p.hops}</td><td class="num">${fmt(p.lat,1)}</td><td class="num">${fmt(p.T,0)}</td><td class="num">${fmt(p.cap,0)}</td><td class="num">${fmt(p.U,3)}</td><td>${tag}${p===sh?' <span class="tag rej">shortest</span>':''}</td></tr>`; }).join('');
+  $('t5').innerHTML = `<table><thead><tr><th>Path</th><th>Hops</th><th>Latency ms</th><th>Lifetime s</th><th>Bottleneck Gbps</th><th>Utility</th><th>Role</th></tr></thead><tbody>${rows}</tbody></table>`;
+}
+
+/* ---------- Level 6 ---------- */
+function r6(){
+  const m = model(S), run = simHour(m, S, S.seed), W = 700;
+  const strip = (evs, y, label, col) => {
+    const st = runStats(evs);
+    const bars = evs.map(e => `<rect x="${40 + e.t/3600*W}" y="${y}" width="${Math.max(2.5, e.d/3600*W)}" height="26" fill="var(--dead)" opacity=".9"/>`).join('');
+    return `<text x="40" y="${y-8}" class="k">${label}</text><rect x="40" y="${y}" width="${W}" height="26" fill="var(--live)" opacity=".28"/>${bars}`;
+  };
+  $('f6').innerHTML = `<svg viewBox="0 0 760 266" role="img" aria-label="Random hour of handovers for four protocols">
+    ${strip(run.rea, 30, 'Reactive')}${strip(run.sch, 88, 'Scheduled, orbit-only')}${strip(run.sc2, 146, 'SC-PCLR, 2 satellites')}${strip(run.sc3, 204, 'SC-PCLR, 3 satellites')}
+    <text x="40" y="256">0 min</text><text x="${40+W}" y="256" text-anchor="end">60 min</text>
+  </svg>`;
+  const N = 300, acc = {rea:[0,0,0], sch:[0,0,0], sc2:[0,0,0], sc3:[0,0,0]};
+  for(let i=0;i<N;i++){ const r = simHour(m, S, 1000+i); for(const k of ['rea','sch','sc2','sc3']){ const s = runStats(r[k]); acc[k][0]+=s.total; acc[k][1]+=s.avail; acc[k][2]+=s.delay; } }
+  const row = (name, k) => { const a = runStats(run[k]), mm = m[k];
+    return `<tr><td>${name}</td><td class="num">${fmt(mm.total,0)} s</td><td class="num">${fmt(a.total,0)} s</td><td class="num">${fmt(acc[k][0]/N,0)} s</td><td class="num">${fmt(mm.avail*100,2)}%</td><td class="num">${fmt(a.avail*100,2)}%</td><td class="num">${fmt(mm.delay,0)} ms</td><td class="num">${fmt(acc[k][2]/N,0)} ms</td></tr>`; };
+  $('t6').innerHTML = `<table><thead><tr><th>Protocol</th><th>Dead s, model</th><th>this run</th><th>300-run mean</th><th>Availability, model</th><th>this run</th><th>Added delay, model</th><th>300-run mean</th></tr></thead><tbody>${row('Reactive','rea')}${row('Scheduled, orbit-only','sch')}${row('SC-PCLR, 2 satellites','sc2')}${row('SC-PCLR, 3 satellites','sc3')}</tbody></table>
+    <p class="note" style="margin-top:8px">${Math.floor(3600/m.win)} handovers per hour at a ${fmt(m.win,0)} s pass. Ground-link handovers only, so the numbers match the Handover tab of the spreadsheet.</p>`;
+}
+$('rerun').addEventListener('click', () => { S.seed = Math.floor(Math.random()*1e6); r6(); });
+
+function renderAll(){ syncAll(); r1(); r2(); r3(); r4(); r5(); r6(); }
+buildControls(); renderAll();
+</script>
+
+</body></html>
